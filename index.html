@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hvad Skal Jeg Spise?</title>
+    <style>
+        /* --- Google Font --- */
+        @import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap');
+
+        /* --- "Fresh and Healthy" Color Palette --- */
+        :root {
+            --bg-color: #F1F8E9;         /* Pale Green */
+            --container-bg: #FFFFFF;     /* White for clean contrast */
+            --border-color: #8BC34A;     /* Medium Green */
+            --text-color: #333333;       /* Dark Gray */
+            --title-color: #388E3C;      /* Dark Green */
+            --accent-color: #388E3C;     /* Dark Green */
+            --button-bg: #8BC34A;        /* Medium Green */
+            --shadow-color: rgba(100, 100, 100, 0.2);
+        }
+
+        body {
+            font-family: 'Kalam', cursive;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--text-color);
+            padding: 20px 0;
+        }
+
+        .app-container {
+            position: relative;
+            background-color: var(--container-bg);
+            border: 3px solid var(--border-color);
+            border-radius: 15px 20px 15px 10px / 10px 15px 10px 20px;
+            padding: 25px;
+            box-shadow: 5px 5px 0px var(--shadow-color);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        /* --- Language Switcher Styles --- */
+        .lang-switcher {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .lang-switcher button {
+            font-family: 'Kalam', cursive;
+            font-size: 1em;
+            font-weight: 700;
+            border: 2px solid var(--border-color);
+            background-color: transparent;
+            color: var(--border-color);
+            border-radius: 5px;
+            cursor: pointer;
+            padding: 2px 8px;
+            transition: all 0.2s ease;
+        }
+
+        .lang-switcher button.active {
+            background-color: var(--accent-color);
+            color: var(--container-bg);
+            border-color: var(--accent-color);
+        }
+        
+        .lang-switcher button:not(.active):hover {
+            background-color: var(--bg-color);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-top: 20px; /* Add padding to avoid overlap */
+            color: var(--title-color);
+        }
+
+        .options-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            text-align: left;
+            margin-bottom: 10px;
+        }
+
+        .options-container {
+            margin-bottom: 25px;
+            text-align: left;
+            font-size: 1.5em;
+        }
+        
+        .columns-wrapper {
+            display: flex;
+            justify-content: flex-start;
+            gap: 50px;
+            padding: 0 10px;
+        }
+        
+        .options-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        
+        .option-item input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            margin-right: 12px;
+            cursor: pointer;
+            accent-color: var(--accent-color);
+        }
+
+        .wheel-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .pointer {
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 40px solid var(--accent-color);
+            position: absolute;
+            top: -15px;
+            z-index: 10;
+            filter: drop-shadow(2px 2px 0px rgba(0,0,0,0.1));
+        }
+
+        #wheel {
+            transition: transform 5s cubic-bezier(0.25, 1, 0.5, 1);
+            display: block;
+        }
+        
+        .action-area {
+            min-height: 95px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .spin-button {
+            font-family: 'Kalam', cursive;
+            font-size: 2em;
+            font-weight: 700;
+            padding: 15px 40px;
+            cursor: pointer;
+            border: 3px solid var(--accent-color);
+            border-radius: 10px 8px 12px 9px / 9px 12px 8px 10px;
+            background-color: var(--button-bg);
+            color: var(--container-bg);
+            box-shadow: 3px 3px 0px var(--shadow-color);
+            transition: all 0.1s ease;
+        }
+
+        .spin-button:active {
+            transform: translateY(3px) translateX(3px);
+            box-shadow: none;
+        }
+
+        .spin-button:disabled {
+            cursor: not-allowed;
+            background-color: #C5E1A5; /* Lighter green when disabled */
+            border-color: #9CCC65;
+            opacity: 0.7;
+        }
+        
+        .result-text {
+            font-size: 2.2em;
+            font-weight: bold;
+            margin: 0 0 15px 0;
+            color: var(--title-color);
+        }
+        
+        .result-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .result-btn {
+            font-family: 'Kalam', cursive;
+            font-size: 1.1em;
+            font-weight: 700;
+            padding: 10px 15px;
+            cursor: pointer;
+            border: 3px solid var(--border-color);
+            border-radius: 10px;
+            background-color: var(--container-bg);
+            box-shadow: 3px 3px 0px var(--shadow-color);
+            transition: all 0.1s ease;
+            text-decoration: none;
+            color: var(--accent-color);
+        }
+        
+        .result-btn:active {
+            transform: translateY(3px) translateX(3px);
+            box-shadow: none;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="lang-switcher">
+            <button id="lang-da">DA</button>
+            <button id="lang-en">EN</button>
+        </div>
+
+        <h1 id="main-title">HVAD SKAL JEG SPISE?</h1>
+
+        <div class="options-container">
+            <div id="options-title" class="options-title">Valgmuligheder:</div>
+            <div class="columns-wrapper">
+                <div class="options-column">
+                    <label class="option-item"><input type="checkbox" value="healthy"> <span data-translate="healthy">Sundt</span></label>
+                    <label class="option-item"><input type="checkbox" value="fastFood"> <span data-translate="fastFood">Fastfood</span></label>
+                    <label class="option-item"><input type="checkbox" value="vegan"> <span data-translate="vegan">Vegansk</span></label>
+                </div>
+                <div class="options-column">
+                    <label class="option-item"><input type="checkbox" value="italian"> <span data-translate="italian">Italiensk</span></label>
+                    <label class="option-item"><input type="checkbox" value="asian"> <span data-translate="asian">Asiatisk</span></label>
+                    <label class="option-item"><input type="checkbox" value="mexican"> <span data-translate="mexican">Mexicansk</span></label>
+                </div>
+            </div>
+        </div>
+
+        <div class="wheel-wrapper">
+            <div class="pointer"></div>
+            <canvas id="wheel" width="320" height="320"></canvas>
+        </div>
+        
+        <div class="action-area">
+            <button id="spin-button" class="spin-button">SPIN</button>
+            <div id="result-container" class="hidden">
+                <p id="result-text"></p>
+                <div class="result-buttons">
+                    <a id="cook-button" class="result-btn" target="_blank" rel="noopener noreferrer">Lav det selv</a>
+                    <a id="eat-out-button" class="result-btn" target="_blank" rel="noopener noreferrer">Spis Ude</a>
+                    <button id="spin-again-button" class="result-btn">Spin Igen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const translations = {
+                en: {
+                    docTitle: "What Should I Eat?",
+                    mainTitle: "WHAT SHOULD I EAT?",
+                    optionsTitle: "Options:",
+                    healthy: "Healthy",
+                    fastFood: "Fast food",
+                    vegan: "Vegan",
+                    italian: "Italian",
+                    asian: "Asian",
+                    mexican: "Mexican",
+                    wheelPlaceholder: "Select a category to begin!",
+                    spinButton: "SPIN",
+                    resultText: "You're having {option}!",
+                    cookButton: "Let's Cook",
+                    eatOutButton: "Eat Out",
+                    spinAgainButton: "Spin Again",
+                    foodData: {
+                        healthy: ["Salad 🥗", "Quinoa Bowl 🥣", "Grilled Fish 🐟", "Smoothie 🍓", "Yogurt Parfait 🍦"],
+                        fastFood: ["Pizza 🍕", "Burger 🍔", "Tacos 🌮", "Hot Dog 🌭", "Fried Chicken 🍗"],
+                        vegan: ["Tofu Stir-fry 🥦", "Lentil Soup 🍲", "Vegan Burger 🌱", "Falafel Wrap 🥙", "Bean Burrito 🌯"],
+                        italian: ["Pasta 🍝", "Risotto 🍚", "Gnocchi 🥔", "Calzone 🥟", "Bruschetta 🍅"],
+                        asian: ["Sushi 🍣", "Ramen 🍜", "Pho 🍲", "Pad Thai 🥡", "Dim Sum 🥢"],
+                        mexican: ["Burrito Bowl 🍚", "Quesadilla 🧀", "Enchiladas 🌶️", "Nachos 🥑", "Tostadas 🍳"]
+                    }
+                },
+                da: {
+                    docTitle: "Hvad Skal Jeg Spise?",
+                    mainTitle: "HVAD SKAL JEG SPISE?",
+                    optionsTitle: "Valgmuligheder:",
+                    healthy: "Sundt",
+                    fastFood: "Fastfood",
+                    vegan: "Vegansk",
+                    italian: "Italiensk",
+                    asian: "Asiatisk",
+                    mexican: "Mexicansk",
+                    wheelPlaceholder: "Vælg en kategori for at starte!",
+                    spinButton: "SPIN",
+                    resultText: "Du skal have {option}!",
+                    cookButton: "Lav det selv",
+                    eatOutButton: "Spis Ude",
+                    spinAgainButton: "Spin Igen",
+                    foodData: {
+                        healthy: ["Salat 🥗", "Quinoa Skål 🥣", "Grillet Fisk 🐟", "Smoothie 🍓", "Yoghurt Parfait 🍦"],
+                        fastFood: ["Pizza 🍕", "Burger 🍔", "Tacos 🌮", "Hotdog 🌭", "Friturestegt Kylling 🍗"],
+                        vegan: ["Tofu Wok 🥦", "Linsesuppe 🍲", "Vegansk Burger 🌱", "Falafelrulle 🥙", "Bønne Burrito 🌯"],
+                        italian: ["Pasta 🍝", "Risotto 🍚", "Gnocchi 🥔", "Calzone 🥟", "Bruschetta 🍅"],
+                        asian: ["Sushi 🍣", "Ramen 🍜", "Pho 🍲", "Pad Thai 🥡", "Dim Sum 🥢"],
+                        mexican: ["Burrito Skål 🍚", "Quesadilla 🧀", "Enchiladas 🌶️", "Nachos 🥑", "Tostadas 🍳"]
+                    }
+                }
+            };
+
+            // --- DOM Elements ---
+            const wheelCanvas = document.getElementById('wheel');
+            const spinButton = document.getElementById('spin-button');
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const resultContainer = document.getElementById('result-container');
+            const resultText = document.getElementById('result-text');
+            const cookButton = document.getElementById('cook-button');
+            const eatOutButton = document.getElementById('eat-out-button');
+            const spinAgainButton = document.getElementById('spin-again-button');
+            const langDaButton = document.getElementById('lang-da');
+            const langEnButton = document.getElementById('lang-en');
+
+            // --- Wheel Settings ---
+            const ctx = wheelCanvas.getContext('2d');
+            const wheelSize = wheelCanvas.width;
+            const centerX = wheelSize / 2;
+            const centerY = wheelSize / 2;
+            const radius = wheelSize / 2 - 10;
+            const wheelColors = ["#DCEDC8", "#C5E1A5", "#AED581", "#9CCC65", "#8BC34A"];
+
+            // --- App State ---
+            let currentRotation = 0;
+            let isSpinning = false;
+            let currentOptions = [];
+            let currentLanguage = localStorage.getItem('foodWheelLang') || 'da';
+
+            function updateContent(lang) {
+                const T = translations[lang];
+                document.documentElement.lang = lang;
+                document.title = T.docTitle;
+                document.getElementById('main-title').textContent = T.mainTitle;
+                document.getElementById('options-title').textContent = T.optionsTitle;
+                document.querySelectorAll('[data-translate]').forEach(el => {
+                    const key = el.dataset.translate;
+                    el.textContent = T[key];
+                });
+                spinButton.textContent = T.spinButton;
+                cookButton.textContent = T.cookButton;
+                eatOutButton.textContent = T.eatOutButton;
+                spinAgainButton.textContent = T.spinAgainButton;
+                
+                langDaButton.classList.toggle('active', lang === 'da');
+                langEnButton.classList.toggle('active', lang === 'en');
+
+                updateWheelOptions();
+            }
+
+            function updateWheelOptions() {
+                const foodData = translations[currentLanguage].foodData;
+                currentOptions = [];
+                checkboxes.forEach(checkbox => {
+                    if (checkbox.checked) {
+                        currentOptions.push(...foodData[checkbox.value]);
+                    }
+                });
+                drawWheel();
+            }
+
+            function drawWheel() {
+                ctx.clearRect(0, 0, wheelSize, wheelSize);
+                if (currentOptions.length === 0) {
+                    ctx.save();
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillStyle = '#555';
+                    ctx.font = 'bold 20px Kalam';
+                    ctx.fillText(translations[currentLanguage].wheelPlaceholder, centerX, centerY);
+                    ctx.restore();
+                    spinButton.disabled = true;
+                    return;
+                }
+                
+                spinButton.disabled = false;
+                const segmentCount = currentOptions.length;
+                const segmentAngle = (2 * Math.PI) / segmentCount;
+
+                ctx.save();
+                ctx.translate(centerX, centerY);
+                currentOptions.forEach((option, i) => {
+                    const startAngle = i * segmentAngle;
+                    const endAngle = startAngle + segmentAngle;
+
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.arc(0, 0, radius, startAngle, endAngle);
+                    ctx.closePath();
+                    ctx.fillStyle = wheelColors[i % wheelColors.length];
+                    ctx.fill();
+                    ctx.strokeStyle = '#333';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    ctx.save();
+                    ctx.rotate(startAngle + segmentAngle / 2);
+                    ctx.textAlign = 'right';
+                    ctx.fillStyle = '#333';
+                    
+                    if (segmentCount > 20) { ctx.font = 'bold 9px Kalam'; } 
+                    else if (segmentCount > 12) { ctx.font = 'bold 10px Kalam'; } 
+                    else if (segmentCount > 8) { ctx.font = 'bold 12px Kalam'; } 
+                    else { ctx.font = 'bold 16px Kalam'; }
+                    ctx.fillText(option, radius - 15, 5);
+                    ctx.restore();
+                });
+                ctx.restore();
+            }
+
+            function spin() {
+                if (isSpinning || currentOptions.length === 0) return;
+                isSpinning = true;
+                spinButton.disabled = true;
+
+                const randomSpins = Math.floor(Math.random() * 5) + 5;
+                const randomAngle = Math.random() * 360;
+                const totalRotation = randomSpins * 360 + randomAngle;
+
+                currentRotation += totalRotation;
+                wheelCanvas.style.transform = `rotate(${currentRotation}deg)`;
+            }
+            
+            function resetWheel() {
+                resultContainer.classList.add('hidden');
+                spinButton.classList.remove('hidden');
+                isSpinning = false;
+                if (currentOptions.length > 0) {
+                    spinButton.disabled = false;
+                }
+            }
+            
+            function switchLanguage(lang) {
+                currentLanguage = lang;
+                localStorage.setItem('foodWheelLang', lang);
+                updateContent(lang);
+            }
+
+            wheelCanvas.addEventListener('transitionend', () => {
+                const segmentCount = currentOptions.length;
+                if (segmentCount === 0) {
+                    isSpinning = false;
+                    return;
+                }
+                
+                const degreesPerSegment = 360 / segmentCount;
+                const actualRotation = currentRotation % 360;
+                const correctedAngle = (360 - actualRotation - 90) % 360;
+                const winningSegmentIndex = Math.floor(correctedAngle / degreesPerSegment);
+
+                const winningOption = currentOptions[winningSegmentIndex];
+                
+                // --- NEW: Check if the winner is valid, otherwise re-spin ---
+                if (winningOption && typeof winningOption === 'string' && winningOption.trim() !== '') {
+                    // --- SUCCESS: Winner is valid, show the result ---
+                    const foodName = winningOption.replace(/([\u2700-\u27BF]|[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|[\u2011-\u26FF]|\uD83E[\uDD10-\uDDFF])/g, '').trim();
+                    
+                    let recipeSearchTerm, mapsSearchTerm;
+                    if (currentLanguage === 'da') {
+                        recipeSearchTerm = foodName + ' opskrift';
+                        mapsSearchTerm = foodName + ' nærheden';
+                    } else {
+                        recipeSearchTerm = foodName + ' recipe';
+                        mapsSearchTerm = foodName + ' near me';
+                    }
+                    const recipeUrl = `https://www.google.com/search?q=${encodeURIComponent(recipeSearchTerm)}`;
+                    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsSearchTerm)}`;
+
+                    resultText.textContent = translations[currentLanguage].resultText.replace('{option}', winningOption);
+                    cookButton.href = recipeUrl;
+                    eatOutButton.href = mapsUrl;
+                    
+                    spinButton.classList.add('hidden');
+                    resultContainer.classList.remove('hidden');
+
+                } else {
+                    // --- FAILURE: Winner is invalid, re-spin automatically ---
+                    console.warn("Could not determine a valid winner. Re-spinning automatically.");
+                    isSpinning = false; // Reset state to allow spin() to run again
+                    spin();
+                }
+            });
+
+            // --- Event Listeners ---
+            spinButton.addEventListener('click', spin);
+            spinAgainButton.addEventListener('click', resetWheel);
+            checkboxes.forEach(checkbox => checkbox.addEventListener('change', updateWheelOptions));
+            langDaButton.addEventListener('click', () => switchLanguage('da'));
+            langEnButton.addEventListener('click', () => switchLanguage('en'));
+
+            // --- Initial Setup ---
+            updateContent(currentLanguage);
+        });
+    </script>
+
+</body>
+</html>
