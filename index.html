@@ -1405,6 +1405,275 @@
             color: var(--ink-muted);
         }
 
+        /* --- In-App Recipe Modal --- */
+        .recipe-modal {
+            width: 100%;
+            max-width: 520px;
+            max-height: 90vh;
+            max-height: 90dvh;
+            overflow-y: auto;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 24px 56px -14px rgba(0, 0, 0, 0.45);
+            padding: 20px 22px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            animation: modalSlideUp 0.22s var(--ease-out) both;
+        }
+
+        .recipe-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .recipe-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border-radius: var(--radius-pill);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-hairline);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--ink-secondary);
+        }
+
+        .recipe-servings-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 4px 3px 10px;
+            border-radius: var(--radius-pill);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-hairline);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--ink-primary);
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .recipe-servings-control.is-scaled {
+            background: var(--herb-soft);
+            border-color: var(--herb-border);
+            color: var(--herb-deep);
+        }
+
+        .recipe-servings-value {
+            min-width: 52px;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .recipe-stepper-btn {
+            appearance: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-surface);
+            color: var(--ink-primary);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            font-weight: 700;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+            touch-action: manipulation;
+            transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.1s ease;
+        }
+
+        .recipe-stepper-btn:hover:not(:disabled) {
+            border-color: var(--herb-deep);
+            color: var(--herb-deep);
+            background: var(--herb-soft);
+        }
+
+        .recipe-stepper-btn:active:not(:disabled) {
+            transform: scale(0.92);
+        }
+
+        .recipe-stepper-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .recipe-section-title {
+            margin: 0 0 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--herb-deep);
+        }
+
+        .recipe-ingredients {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 7px;
+        }
+
+        .recipe-ingredient-btn {
+            appearance: none;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-hairline);
+            background: var(--bg-subtle);
+            color: var(--ink-primary);
+            font-family: var(--font-sans);
+            font-size: 0.83rem;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+        }
+
+        .recipe-ingredient-btn:hover {
+            border-color: var(--herb-border);
+        }
+
+        .recipe-ingredient-btn[aria-pressed="true"] {
+            background: var(--herb-soft);
+            border-color: var(--herb-border);
+            color: var(--ink-muted);
+            text-decoration: line-through;
+        }
+
+        .recipe-check-box {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            border-radius: 5px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg-surface);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: transparent;
+        }
+
+        .recipe-ingredient-btn[aria-pressed="true"] .recipe-check-box {
+            background: var(--herb-deep);
+            border-color: var(--herb-deep);
+            color: var(--herb-on-accent);
+        }
+
+        .recipe-steps {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .recipe-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.88rem;
+            line-height: 1.48;
+            color: var(--ink-primary);
+        }
+
+        .recipe-step-num {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: var(--herb-soft);
+            color: var(--herb-deep);
+            font-size: 0.76rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1px;
+        }
+
+        .recipe-footer-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-hairline);
+        }
+
+        .recipe-timer-btn {
+            appearance: none;
+            flex: 1 1 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 11px 16px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: var(--terracotta);
+            color: #FFFFFF;
+            font-family: var(--font-sans);
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow-btn);
+        }
+
+        .recipe-timer-btn:hover {
+            background: var(--terracotta-hover);
+        }
+
+        .recipe-wolt-link {
+            appearance: none;
+            flex: 1 1 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 14px;
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            background: var(--bg-surface);
+            color: var(--ink-primary);
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .recipe-wolt-link:hover {
+            background: var(--bg-subtle);
+        }
+
+        .recipe-custom-note {
+            margin: 0;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            color: var(--ink-secondary);
+        }
+
+        @media (max-width: 520px) {
+            .recipe-ingredients {
+                grid-template-columns: 1fr;
+            }
+        }
+
         /* --- Toast Notification --- */
         .toast {
             position: fixed;
@@ -1452,29 +1721,198 @@
             animation: inputShake 0.25s ease;
         }
 
+        /* --- Mobile 2-Tab Bar & Quick Mood Strip (Hidden on Desktop) --- */
+        .mobile-tabs-bar,
+        .mobile-moods-strip,
+        .mobile-back-wrap {
+            display: none;
+        }
+
         /* --- Responsive Breakpoints --- */
         @media (max-width: 860px) {
             body {
                 justify-content: flex-start;
+                padding:
+                    max(8px, env(safe-area-inset-top))
+                    max(8px, env(safe-area-inset-right))
+                    max(12px, env(safe-area-inset-bottom))
+                    max(8px, env(safe-area-inset-left));
+            }
+
+            .app-shell {
+                border-radius: 18px;
+            }
+
+            .app-header {
+                padding: 13px 16px 11px;
+                gap: 10px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            h1 {
+                font-size: 1.42rem;
+            }
+
+            .subtitle {
+                display: none;
+            }
+
+            .header-actions {
+                justify-content: space-between;
+                width: 100%;
+                gap: 6px;
+            }
+
+            .mobile-tabs-bar {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 4px;
+                padding: 8px 14px;
+                background: var(--bg-surface);
+                border-bottom: 1px solid var(--border-hairline);
+            }
+
+            .mobile-tab-btn {
+                appearance: none;
+                border: 1px solid transparent;
+                background: var(--bg-subtle);
+                color: var(--ink-secondary);
+                border-radius: var(--radius-sm);
+                padding: 9px 10px;
+                font-family: var(--font-sans);
+                font-size: 0.86rem;
+                font-weight: 700;
+                cursor: pointer;
+                transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+            }
+
+            .mobile-tab-btn.active {
+                background: var(--herb-soft);
+                border-color: var(--herb-deep);
+                color: var(--herb-deep);
             }
 
             .app-main {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .app-main[data-mobile-view="wheel"] .controls-panel {
+                display: none;
+            }
+
+            .app-main[data-mobile-view="edit"] .wheel-panel {
+                display: none;
             }
 
             .wheel-panel {
-                order: -1;
-                border-bottom: 1px solid var(--border-hairline);
-                padding-top: 20px;
-                padding-bottom: 22px;
+                border-bottom: none;
+                padding: 12px 14px 18px;
+                min-width: 0;
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .mobile-moods-strip {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                width: 100%;
+                max-width: 100%;
+                min-width: 0;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                padding: 2px 2px 10px;
+                margin-bottom: 4px;
+                scrollbar-width: none;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .mobile-moods-strip::-webkit-scrollbar {
+                display: none;
+            }
+
+            .mobile-moods-strip .preset-pill {
+                flex-shrink: 0;
+                padding: 6px 11px;
+                font-size: 0.78rem;
+            }
+
+            .wheel-status-bar {
+                margin-bottom: 10px;
+            }
+
+            .wheel-stage {
+                width: min(82vw, 304px);
+                margin-bottom: 16px;
+            }
+
+            .action-stage {
+                min-height: 92px;
+            }
+
+            .spin-button {
+                padding: 13px 26px;
+                font-size: 1rem;
             }
 
             .controls-panel {
                 border-right: none;
+                padding: 16px 14px 18px;
+                gap: 16px;
             }
 
-            .wheel-stage {
-                width: min(100%, 330px);
+            .desktop-presets-block {
+                display: none;
+            }
+
+            .category-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+
+            .category-btn {
+                padding: 9px 10px;
+                font-size: 0.84rem;
+                border-radius: 12px;
+                gap: 6px;
+            }
+
+            .category-label-wrap {
+                gap: 6px;
+            }
+
+            .category-emoji {
+                font-size: 1rem;
+            }
+
+            .category-count {
+                font-size: 0.7rem;
+                padding: 2px 6px;
+            }
+
+            .mobile-back-wrap {
+                display: block;
+                padding-top: 6px;
+            }
+
+            .mobile-back-btn {
+                appearance: none;
+                width: 100%;
+                padding: 12px 18px;
+                border: none;
+                border-radius: var(--radius-pill);
+                background: var(--herb-deep);
+                color: var(--herb-on-accent);
+                font-family: var(--font-sans);
+                font-size: 0.92rem;
+                font-weight: 700;
+                cursor: pointer;
+                transition: background-color 0.16s ease, transform 0.12s ease;
+            }
+
+            .mobile-back-btn:active {
+                transform: scale(0.98);
             }
 
             .keyboard-hint {
@@ -1497,26 +1935,10 @@
             }
         }
 
-        @media (max-width: 520px) {
-            .app-header {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .header-actions {
-                justify-content: space-between;
-                width: 100%;
-            }
-        }
-
         @media (max-width: 420px) {
-            .category-grid {
-                grid-template-columns: 1fr;
-            }
-
             .wheel-hub-btn {
-                width: 58px;
-                height: 58px;
+                width: 56px;
+                height: 56px;
                 font-size: 0.72rem;
             }
 
@@ -1561,10 +1983,15 @@
             </div>
         </header>
 
-        <main class="app-main">
+        <nav class="mobile-tabs-bar" aria-label="View switcher">
+            <button type="button" id="mobile-tab-wheel" class="mobile-tab-btn active" aria-pressed="true">🎡 Hjul</button>
+            <button type="button" id="mobile-tab-edit" class="mobile-tab-btn" aria-pressed="false">🎛️ Tilpas (15)</button>
+        </nav>
+
+        <main id="app-main" class="app-main" data-mobile-view="wheel">
             <!-- Left Column: Mood Presets, Categories & Custom Dishes -->
             <section class="controls-panel" aria-label="Meal options">
-                <div>
+                <div class="desktop-presets-block">
                     <div class="section-header">
                         <h2 id="presets-title" class="section-title">Hurtige valg</h2>
                     </div>
@@ -1615,10 +2042,16 @@
                         </div>
                     </div>
                 </details>
+
+                <div class="mobile-back-wrap">
+                    <button type="button" id="mobile-back-btn" class="mobile-back-btn">Tilbage til hjulet (15) →</button>
+                </div>
             </section>
 
             <!-- Right Column: Wheel & Result Stage -->
             <section class="wheel-panel" aria-label="Decision wheel">
+                <div id="mobile-moods-strip" class="mobile-moods-strip" aria-label="Quick moods"></div>
+
                 <div class="wheel-status-bar">
                     <span id="dish-counter" class="dish-counter">15 retter på hjulet</span>
                     <button type="button" id="share-wheel-btn" class="share-wheel-btn">
@@ -1651,13 +2084,13 @@
                         <p id="result-eyebrow" class="result-eyebrow">Dagens vinder</p>
                         <p id="result-dish" class="result-dish"></p>
                         <div class="result-actions">
-                            <a id="cook-button" class="result-btn primary" target="_blank" rel="noopener noreferrer">Find opskrift</a>
-                            <a id="eat-out-button" class="result-btn secondary" target="_blank" rel="noopener noreferrer">Spis ude</a>
+                            <a id="cook-button" class="result-btn primary" href="#recipe">Find opskrift</a>
+                            <a id="eat-out-button" class="result-btn secondary" href="https://wolt.com/da/dnk?tld=dk" target="_blank" rel="noopener noreferrer">Få leveret</a>
                             <button type="button" id="spin-again-button" class="result-btn spin-again">Spin igen</button>
                         </div>
                         <button type="button" id="play-waiting-game-btn" class="wait-game-banner-btn">
-                            <span aria-hidden="true">🚲</span>
-                            <span id="play-waiting-game-label">Spil mens du venter på maden</span>
+                            <span aria-hidden="true">🎮</span>
+                            <span id="play-waiting-game-label">Nah, jeg vil hellere spille</span>
                         </button>
                     </div>
                 </div>
@@ -1731,6 +2164,39 @@
 
             <div id="chef-tip-card" class="chef-tip-card hidden"></div>
             <p id="game-controls-hint" class="game-controls-hint"></p>
+        </div>
+    </div>
+
+    <!-- In-App Recipe Modal -->
+    <div id="recipe-modal-backdrop" class="game-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="recipe-modal-title">
+        <div class="recipe-modal">
+            <div class="game-modal-top">
+                <div class="game-modal-title-wrap">
+                    <h2 id="recipe-modal-title" class="game-modal-title">Opskrift</h2>
+                    <p id="recipe-modal-sub" class="game-modal-sub">Hurtig og nem opskrift lige her på siden</p>
+                </div>
+                <button type="button" id="close-recipe-modal-btn" class="modal-close-btn" aria-label="Close">×</button>
+            </div>
+
+            <div id="recipe-meta-row" class="recipe-meta-row"></div>
+
+            <div id="recipe-ingredients-block">
+                <h3 id="recipe-ingredients-heading" class="recipe-section-title">Ingredienser</h3>
+                <ul id="recipe-ingredients-list" class="recipe-ingredients"></ul>
+            </div>
+
+            <div id="recipe-steps-block">
+                <h3 id="recipe-steps-heading" class="recipe-section-title">Fremgangsmåde</h3>
+                <ol id="recipe-steps-list" class="recipe-steps"></ol>
+            </div>
+
+            <p id="recipe-custom-note" class="recipe-custom-note hidden"></p>
+
+            <div class="recipe-footer-actions">
+                <button type="button" id="recipe-start-timer-btn" class="recipe-timer-btn">🎮 Nah, jeg vil hellere spille</button>
+                <a id="recipe-wolt-btn" class="recipe-wolt-link" href="https://wolt.com/da/dnk?tld=dk" target="_blank" rel="noopener noreferrer">Bestil på Wolt ↗</a>
+                <a id="recipe-google-fallback" class="recipe-wolt-link hidden" target="_blank" rel="noopener noreferrer">Søg flere opskrifter ↗</a>
+            </div>
         </div>
     </div>
 
@@ -1852,6 +2318,9 @@
                     mainTitle: 'Hvad skal jeg spise?',
                     subtitle: 'Vælg stemning, kategorier eller egne favoritter, og lad hjulet bestemme.',
                     presetsTitle: 'Hurtige stemninger',
+                    mobileTabWheel: '🎡 Hjul',
+                    mobileTabEdit: '🎛️ Tilpas ({n})',
+                    mobileBackBtn: 'Tilbage til hjulet ({n}) →',
                     presets: {
                         danishClassics: 'Danske klassikere',
                         quickMeals: 'Hurtig (< 20m)',
@@ -1884,7 +2353,7 @@
                     keyboardHint: 'Tip: Tryk Mellemrum for at spinne',
                     resultEyebrow: 'Dagens vinder',
                     cookButton: 'Find opskrift',
-                    eatOutButton: 'Spis ude',
+                    eatOutButton: 'Få leveret',
                     spinAgainButton: 'Spin igen',
                     removeAria: 'Fjern {name}',
                     recipeSuffix: 'opskrift',
@@ -1903,6 +2372,23 @@
                         asian: 'Asiatisk',
                         mexican: 'Mexicansk'
                     },
+                    recipe: {
+                        sub: 'Klar til at lave mad? Afkryds ingredienserne undervejs.',
+                        customSub: 'Din egen ret — her er en hurtig start',
+                        ingredients: 'Ingredienser',
+                        steps: 'Fremgangsmåde',
+                        servings: '{n} pers.',
+                        servingOne: '{n} pers.',
+                        decreaseServings: 'Færre portioner',
+                        increaseServings: 'Flere portioner',
+                        time: '{m} min',
+                        easy: 'Nem',
+                        medium: 'Middel',
+                        startTimerBtn: '🎮 Nah, jeg vil hellere spille',
+                        woltBtn: 'Bestil på Wolt ↗',
+                        googleBtn: 'Søg opskrift på Google ↗',
+                        customNote: 'Du har selv tilføjet "{name}"! Tjek hvad du har i køleskabet, sæt en timer, eller søg hurtigt efter en opskrift nedenfor.'
+                    },
                     timer: {
                         start: 'Start',
                         pause: 'Pause',
@@ -1911,7 +2397,7 @@
                     },
                     games: {
                         headerBtn: 'Spil',
-                        playWhileWaiting: 'Spil mens du venter på maden',
+                        playWhileWaiting: 'Nah, jeg vil hellere spille',
                         modalTitle: 'Ventetids-spil',
                         modalSubDefault: 'Et hurtigt spil mens du venter på maden',
                         modalSubWithDish: 'Mens du venter på {dish}',
@@ -1960,6 +2446,9 @@
                     mainTitle: 'What should I eat?',
                     subtitle: 'Pick a mood, categories, or your own favorites, and let the wheel decide.',
                     presetsTitle: 'Quick moods',
+                    mobileTabWheel: '🎡 Wheel',
+                    mobileTabEdit: '🎛️ Edit ({n})',
+                    mobileBackBtn: 'Back to wheel ({n}) →',
                     presets: {
                         danishClassics: 'Danish classics',
                         quickMeals: 'Quick (< 20m)',
@@ -1992,7 +2481,7 @@
                     keyboardHint: 'Tip: Press Space to spin',
                     resultEyebrow: "Today's pick",
                     cookButton: 'Find Recipe',
-                    eatOutButton: 'Eat Out',
+                    eatOutButton: 'Get delivered',
                     spinAgainButton: 'Spin Again',
                     removeAria: 'Remove {name}',
                     recipeSuffix: 'recipe',
@@ -2011,6 +2500,23 @@
                         asian: 'Asian',
                         mexican: 'Mexican'
                     },
+                    recipe: {
+                        sub: 'Ready to cook? Tap ingredients to check them off as you go.',
+                        customSub: 'Your custom dish — quick cooking helper',
+                        ingredients: 'Ingredients',
+                        steps: 'Instructions',
+                        servings: '{n} servings',
+                        servingOne: '{n} serving',
+                        decreaseServings: 'Fewer servings',
+                        increaseServings: 'More servings',
+                        time: '{m} min',
+                        easy: 'Easy',
+                        medium: 'Medium',
+                        startTimerBtn: '🎮 Nah, I want to play games',
+                        woltBtn: 'Order on Wolt ↗',
+                        googleBtn: 'Search recipe on Google ↗',
+                        customNote: 'You added "{name}" yourself! Gather your favorite ingredients, start a cooking timer, or look up inspiration below.'
+                    },
                     timer: {
                         start: 'Start',
                         pause: 'Pause',
@@ -2019,7 +2525,7 @@
                     },
                     games: {
                         headerBtn: 'Games',
-                        playWhileWaiting: 'Play while you wait for your food',
+                        playWhileWaiting: 'Nah, I want to play games',
                         modalTitle: 'Waiting Games',
                         modalSubDefault: 'A quick mini-game while you wait for dinner',
                         modalSubWithDish: 'While you wait for {dish}',
@@ -2082,6 +2588,11 @@
             const subtitleEl = document.getElementById('subtitle');
             const presetsTitleEl = document.getElementById('presets-title');
             const presetsRowEl = document.getElementById('presets-row');
+            const appMainEl = document.getElementById('app-main');
+            const mobileTabWheelBtn = document.getElementById('mobile-tab-wheel');
+            const mobileTabEditBtn = document.getElementById('mobile-tab-edit');
+            const mobileBackBtn = document.getElementById('mobile-back-btn');
+            const mobileMoodsStripEl = document.getElementById('mobile-moods-strip');
             const categoriesTitleEl = document.getElementById('categories-title');
             const selectAllBtn = document.getElementById('select-all-btn');
             const clearAllBtn = document.getElementById('clear-all-btn');
@@ -2619,17 +3130,17 @@
                 ctx.fill();
 
                 // Slice labels
-                const hubRadius = Math.max(32, size * 0.115);
-                const labelPaddingOuter = Math.max(14, size * 0.048);
-                const maxLabelWidth = Math.max(48, radius - hubRadius - labelPaddingOuter - 10);
+                const hubRadius = Math.max(30, size * 0.105);
+                const labelPaddingOuter = Math.max(9, size * 0.032);
+                const maxLabelWidth = Math.max(54, radius - hubRadius - labelPaddingOuter - 4);
 
                 let fontSize;
-                if (n <= 6) fontSize = Math.round(size * 0.043);
-                else if (n <= 10) fontSize = Math.round(size * 0.037);
-                else if (n <= 16) fontSize = Math.round(size * 0.031);
-                else if (n <= 24) fontSize = Math.round(size * 0.027);
+                if (n <= 6) fontSize = Math.round(size * 0.038);
+                else if (n <= 10) fontSize = Math.round(size * 0.035);
+                else if (n <= 16) fontSize = Math.round(size * 0.03);
+                else if (n <= 24) fontSize = Math.round(size * 0.026);
                 else fontSize = Math.round(size * 0.023);
-                fontSize = Math.max(9, Math.min(16, fontSize));
+                fontSize = Math.max(9, Math.min(15, fontSize));
 
                 ctx.font = `600 ${fontSize}px "Plus Jakarta Sans", -apple-system, sans-serif`;
                 ctx.fillStyle = dark ? '#F4EEE4' : '#23201C';
@@ -2817,12 +3328,24 @@
 
                 resultEyebrowEl.textContent = T.resultEyebrow;
                 resultDishEl.textContent = label;
-                cookButton.textContent = T.cookButton;
+
+                const hasBuiltInRecipe = !lastWinner.custom && Boolean(RECIPES[lastWinner.id]);
+                if (hasBuiltInRecipe) {
+                    cookButton.textContent = T.cookButton;
+                    cookButton.href = '#recipe';
+                    cookButton.removeAttribute('target');
+                    cookButton.removeAttribute('rel');
+                } else {
+                    cookButton.textContent = `${T.cookButton} ↗`;
+                    cookButton.href = `https://www.google.com/search?q=${encodeURIComponent(`${cleanFoodName} ${T.recipeSuffix}`)}`;
+                    cookButton.target = '_blank';
+                    cookButton.rel = 'noopener noreferrer';
+                }
+
                 eatOutButton.textContent = T.eatOutButton;
                 spinAgainButton.textContent = T.spinAgainButton;
 
-                cookButton.href = `https://www.google.com/search?q=${encodeURIComponent(`${cleanFoodName} ${T.recipeSuffix}`)}`;
-                eatOutButton.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${cleanFoodName} ${T.mapsSuffix}`)}`;
+                eatOutButton.href = 'https://wolt.com/da/dnk?tld=dk';
 
                 spinCtaWrapEl.classList.add('hidden');
                 resultCardEl.classList.remove('hidden');
@@ -2836,19 +3359,38 @@
                 }
             }
 
+            function setMobileView(view) {
+                const target = view === 'edit' ? 'edit' : 'wheel';
+                appMainEl.dataset.mobileView = target;
+                mobileTabWheelBtn.classList.toggle('active', target === 'wheel');
+                mobileTabEditBtn.classList.toggle('active', target === 'edit');
+                mobileTabWheelBtn.setAttribute('aria-pressed', String(target === 'wheel'));
+                mobileTabEditBtn.setAttribute('aria-pressed', String(target === 'edit'));
+                if (target === 'wheel') {
+                    requestAnimationFrame(() => resizeCanvas());
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            mobileTabWheelBtn.addEventListener('click', () => setMobileView('wheel'));
+            mobileTabEditBtn.addEventListener('click', () => setMobileView('edit'));
+            mobileBackBtn.addEventListener('click', () => setMobileView('wheel'));
+
             function renderPresets() {
                 const T = TRANSLATIONS[currentLanguage];
-                presetsRowEl.innerHTML = '';
-                MOOD_PRESETS.forEach(preset => {
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = `preset-pill${activePresetId === preset.id ? ' active' : ''}`;
-                    btn.id = `preset-${preset.id}`;
-                    btn.disabled = isSpinning;
-                    btn.innerHTML = `<span aria-hidden="true">${preset.emoji}</span><span></span>`;
-                    btn.querySelector('span:last-child').textContent = T.presets[preset.id];
-                    btn.addEventListener('click', () => applyPreset(preset));
-                    presetsRowEl.appendChild(btn);
+                [presetsRowEl, mobileMoodsStripEl].forEach((container, idx) => {
+                    container.innerHTML = '';
+                    MOOD_PRESETS.forEach(preset => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = `preset-pill${activePresetId === preset.id ? ' active' : ''}`;
+                        if (idx === 0) btn.id = `preset-${preset.id}`;
+                        btn.disabled = isSpinning;
+                        btn.innerHTML = `<span aria-hidden="true">${preset.emoji}</span><span></span>`;
+                        btn.querySelector('span:last-child').textContent = T.presets[preset.id];
+                        btn.addEventListener('click', () => applyPreset(preset));
+                        container.appendChild(btn);
+                    });
                 });
             }
 
@@ -3027,7 +3569,12 @@
                 customInput.disabled = isSpinning;
                 restoreDishesBtn.disabled = isSpinning;
 
+                mobileTabWheelBtn.textContent = T.mobileTabWheel;
+                mobileTabEditBtn.textContent = T.mobileTabEdit.replace('{n}', String(activeCount));
+                mobileBackBtn.textContent = T.mobileBackBtn.replace('{n}', String(activeCount));
+
                 presetsRowEl.querySelectorAll('button').forEach(b => { b.disabled = isSpinning; });
+                mobileMoodsStripEl.querySelectorAll('button').forEach(b => { b.disabled = isSpinning; });
                 categoryGridEl.querySelectorAll('button').forEach(b => { b.disabled = isSpinning; });
                 customChipsEl.querySelectorAll('button').forEach(b => { b.disabled = isSpinning; });
                 dishPillsListEl.querySelectorAll('button').forEach(b => { b.disabled = isSpinning; });
@@ -3232,6 +3779,7 @@
 
             document.addEventListener('keydown', (e) => {
                 if (!gameModalBackdrop.classList.contains('hidden')) return;
+                if (!recipeModalBackdrop.classList.contains('hidden')) return;
                 if (e.code !== 'Space') return;
                 const tag = document.activeElement ? document.activeElement.tagName : '';
                 if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'BUTTON' || tag === 'A' || tag === 'SUMMARY') {
@@ -3240,6 +3788,736 @@
                 if (getActiveDishes().length > 0 && !isSpinning) {
                     e.preventDefault();
                     spin();
+                }
+            });
+
+            // =========================================================================
+            // IN-APP BILINGUAL RECIPES (All 40 built-in dishes stay right on the site!)
+            // =========================================================================
+            const WOLT_URL = 'https://wolt.com/da/dnk?tld=dk';
+
+            const RECIPES = {
+                'danish-0': {
+                    mins: 25, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['300 g hakket svin/kalv', '1 lille finthakket løg', '1 æg', '3 spsk mel eller havregryn', '0,5 dl mælk', 'Salt, peber & smør til stegning'],
+                        steps: ['Rør kødet sejt med salt, og bland løg, æg, mel, mælk og peber i.', 'Lad farsen hvile 10 minutter på køl.', 'Form frikadeller med en ske dyppet i varmt fedtstof.', 'Steg dem gyldne og sprøde ved middel varme i 4–5 min på hver side.']
+                    },
+                    en: {
+                        ingredients: ['300 g minced pork/veal', '1 small finely chopped onion', '1 egg', '3 tbsp flour or oats', '50 ml milk', 'Salt, pepper & butter'],
+                        steps: ['Mix meat thoroughly with salt, then stir in onion, egg, flour, milk, and pepper.', 'Chill the mixture for 10 minutes.', 'Shape oval patties using a spoon dipped in melted butter.', 'Pan-fry over medium heat 4–5 min per side until golden and cooked through.']
+                    }
+                },
+                'danish-1': {
+                    mins: 25, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['300 g kyllingebryst i tern', '1 løg & 1 æble i tern', '2 tsk karry', '2 dl hønsebouillon', '1 dl madlavningsfløde', 'Ris & evt. friske ærter'],
+                        steps: ['Sæt ris over at koge.', 'Svits karry, løg og æble i lidt smør eller olie i 2 min.', 'Brun kyllingen, tilsæt bouillon og fløde, og lad det simre 10–12 min.', 'Smag til med salt og peber, vend ærter i, og servér med ris.']
+                    },
+                    en: {
+                        ingredients: ['300 g diced chicken breast', '1 onion & 1 diced apple', '2 tsp curry powder', '200 ml chicken broth', '100 ml cooking cream', 'Rice & green peas'],
+                        steps: ['Start cooking the rice.', 'Sauté curry powder, onion, and apple in butter or oil for 2 min.', 'Add chicken, broth, and cream; simmer gently for 10–12 min.', 'Season with salt and pepper, stir in peas, and serve over rice.']
+                    }
+                },
+                'danish-2': {
+                    mins: 10, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['4 skiver godt rugbrød', 'Smør', 'Pålæg: æg, leverpostej, fiskefilet el. avocado', 'Remoulade el. mayonnaise', 'Rødløg, radiser & purløg', 'Citron & flagesalt'],
+                        steps: ['Smør skiverne med et godt lag smør.', 'Anret dit favoritpålæg pænt i lag — fx kogt æg med rejer eller lun leverpostej.', 'Top med sprøde radiser, finthakket rødløg, purløg og et drys flagesalt.', 'Servér straks mens brødet er friskt.']
+                    },
+                    en: {
+                        ingredients: ['4 slices dark rye bread', 'Butter', 'Toppings: boiled egg, shrimp, salmon or avocado', 'Mayo or remoulade', 'Red onion, radish & chives', 'Lemon & flaky salt'],
+                        steps: ['Spread a generous layer of butter on the rye bread.', 'Layer your favorite toppings neatly—like sliced boiled egg with shrimp or smoked salmon.', 'Garnish with crisp radish slices, red onion, chives, and flaky salt.', 'Serve right away.']
+                    }
+                },
+                'danish-3': {
+                    mins: 30, servings: 2, level: 'medium',
+                    da: {
+                        ingredients: ['300 g hakket svinekød', '1 æg, 1 løg & 2 spsk mel', '2 tsk karry', '3 dl kogevand/bouillon', '1 dl fløde + 1 spsk smør & mel', 'Ris & friske æbletern'],
+                        steps: ['Rør fars af kød, revet løg, æg, mel og salt, og kog små kødboller i letsaltet vand i 8 min.', 'Smelt smør, brænd karry af, rør mel i, og pisk kogevand + fløde i til en cremet sauce.', 'Læg kødbollerne i saucen og varm igennem i 5 min.', 'Servér med ris og sprøde æbletern på toppen.']
+                    },
+                    en: {
+                        ingredients: ['300 g ground pork', '1 egg, 1 onion & 2 tbsp flour', '2 tsp curry powder', '300 ml broth/cooking water', '100 ml cream + 1 tbsp butter & flour', 'Rice & diced fresh apple'],
+                        steps: ['Mix pork, grated onion, egg, flour, and salt; poach small meatballs in simmering salted water for 8 min.', 'Melt butter, bloom curry powder, whisk in flour, then broth and cream.', 'Add meatballs to the curry sauce and warm through for 5 min.', 'Serve over steamed rice topped with crisp diced apple.']
+                    }
+                },
+                'danish-4': {
+                    mins: 20, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['2 gode burgerboller el. ciabatta', '4–6 skiver flæskesteg med svær', 'Rødkål (lunet)', 'Syltede agurker', 'Mayonnaise & lidt dijonsennep', 'Frisk persille'],
+                        steps: ['Lun flæskestegen i ovn eller airfryer ved 200°C i 6–8 min så sværen bliver sprød.', 'Lun rødkålen og rist bollerne let.', 'Smør bollerne med mayo og sennep.', 'Byg sandwichen med flæskesteg, rødkål, agurkesalat og persille.']
+                    },
+                    en: {
+                        ingredients: ['2 brioche or ciabatta buns', '4–6 slices roast pork with crackling', 'Braised red cabbage', 'Pickled cucumber slices', 'Mayonnaise & Dijon mustard', 'Fresh parsley'],
+                        steps: ['Warm the roast pork at 200°C for 6–8 min so the crackling crisps up.', 'Warm the red cabbage and lightly toast the buns.', 'Spread mayo and Dijon on the toasted buns.', 'Layer pork, red cabbage, pickled cucumber, and parsley.']
+                    }
+                },
+                'quick-0': {
+                    mins: 10, servings: 1, level: 'easy',
+                    da: {
+                        ingredients: ['3 æg', '2 spsk mælk eller vand', '1 spsk smør', 'Revet ost & frisk spinat/tomat', 'Salt, peber & purløg'],
+                        steps: ['Pisk æg, mælk, salt og peber let sammen.', 'Smelt smør på en pande ved middel varme og hæld æggemassen på.', 'Træk let fra kanterne ind mod midten til den næsten har sat sig.', 'Tilsæt ost og fyld på den ene halvdel, fold sammen, og servér med purløg.']
+                    },
+                    en: {
+                        ingredients: ['3 eggs', '2 tbsp milk or water', '1 tbsp butter', 'Shredded cheese & spinach/tomato', 'Salt, pepper & chives'],
+                        steps: ['Whisk eggs, milk, salt, and pepper together.', 'Melt butter in a skillet over medium heat and pour in the eggs.', 'Gently pull edges inward until just set on top.', 'Add cheese and fillings to one half, fold over, and top with chives.']
+                    }
+                },
+                'quick-1': {
+                    mins: 10, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['4 skiver toastbrød el. surdejsbrød', '4 skiver cheddar el. gouda', '2–4 skiver god skinke', '1 tsk dijonsennep', 'Smør til stegning'],
+                        steps: ['Smør indersiden med lidt sennep og læg ost og skinke imellem brødene.', 'Smør ydersiden let med smør.', 'Steg på pande ved middel-lav varme i 3–4 min pr. side under let pres til osten smelter.', 'Skær på skrå og spis mens den er helt sprød.']
+                    },
+                    en: {
+                        ingredients: ['4 slices sourdough or sandwich bread', '4 slices cheddar or gouda', '2–4 slices ham (optional)', '1 tsp Dijon mustard', 'Butter for grilling'],
+                        steps: ['Spread a thin layer of Dijon inside and layer cheese and ham.', 'Butter the outside of the bread lightly.', 'Grill in a skillet over medium-low heat 3–4 min per side until golden and melty.', 'Slice diagonally and serve hot.']
+                    }
+                },
+                'quick-2': {
+                    mins: 15, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['200 g pasta', '3 spsk grøn basilikumpesto', '1 håndfuld cherrytomater', '30 g revet parmesan', 'Ristede pinjekerner & frisk basilikum'],
+                        steps: ['Kog pastaen al dente i godt saltet vand og gem 0,5 dl kogevand.', 'Halvér cherrytomaterne og rist pinjekernerne hurtigt på tør pande.', 'Vend den varme pasta med pesto og lidt pastavand så saucen samler sig.', 'Top med tomater, parmesan, pinjekerner og frisk basilikum.']
+                    },
+                    en: {
+                        ingredients: ['200 g pasta', '3 tbsp basil pesto', 'Handful of cherry tomatoes', '30 g grated Parmesan', 'Toasted pine nuts & fresh basil'],
+                        steps: ['Cook pasta al dente in salted water and reserve 50 ml pasta water.', 'Halve cherry tomatoes and lightly toast the pine nuts.', 'Toss hot pasta with pesto and a splash of pasta water until glossy.', 'Top with tomatoes, Parmesan, pine nuts, and basil.']
+                    }
+                },
+                'quick-3': {
+                    mins: 15, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['150 g ægnudler el. risnudler', '200 g wokgrønt (broccoli, gulerod, peber)', '2 fed hvidløg & lidt ingefær', '2 spsk sojasauce & 1 spsk sesamolie', '1 tsk honning & sesamfrø'],
+                        steps: ['Tilbered nudlerne efter pakken og dryp af.', 'Steg grøntsagerne sprøde på høj varme i 3–4 min, og tilsæt hvidløg + ingefær til sidst.', 'Rør soja, sesamolie og honning sammen og vend nudler + sauce i wokken.', 'Drys med sesamfrø og servér med det samme.']
+                    },
+                    en: {
+                        ingredients: ['150 g egg or rice noodles', '200 g stir-fry veggies', '2 cloves garlic & fresh ginger', '2 tbsp soy sauce & 1 tbsp sesame oil', '1 tsp honey & sesame seeds'],
+                        steps: ['Cook noodles per package directions and drain.', 'Stir-fry veggies over high heat 3–4 min; add garlic and ginger for the last 30 sec.', 'Toss in noodles with soy sauce, sesame oil, and honey.', 'Sprinkle with sesame seeds and serve hot.']
+                    }
+                },
+                'quick-4': {
+                    mins: 8, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['2 skiver surdejsbrød', '1 moden avocado', '2 pocherede el. spejlæg', 'Lidt citronsaft', 'Chiliflager, flagesalt & peber'],
+                        steps: ['Rist brødet godt sprødt.', 'Mos avocadoen groft med citronsaft, salt og peber.', 'Steg spejlæg (eller blødkog æg) mens brødet rister.', 'Fordel avocado på brødet, top med æg og et drys chiliflager.']
+                    },
+                    en: {
+                        ingredients: ['2 slices sourdough bread', '1 ripe avocado', '2 fried or poached eggs', 'Squeeze of lemon juice', 'Chili flakes, flaky salt & pepper'],
+                        steps: ['Toast the sourdough until crisp.', 'Mash avocado roughly with lemon juice, salt, and pepper.', 'Fry or poach the eggs while the bread toasts.', 'Spread avocado onto toast, top with eggs and chili flakes.']
+                    }
+                },
+                'healthy-0': {
+                    mins: 15, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['100 g blandet salat/spinat', '1 avocado & 150 g cherrytomater', '½ agurk & 75 g feta', '1 håndfuld ristede kerner/valnødder', '2 spsk olivenolie & 1 spsk citronsaft', '1 tsk dijonsennep & honning'],
+                        steps: ['Skyl og tør salaten, og skær grøntsagerne i mundrette stykker.', 'Ryst olivenolie, citron, sennep, honning, salt og peber til en dressing.', 'Vend salaten med dressingen lige før servering.', 'Top med smuldret feta og sprøde kerner.']
+                    },
+                    en: {
+                        ingredients: ['100 g mixed greens/spinach', '1 avocado & 150 g cherry tomatoes', '½ cucumber & 75 g feta', 'Handful of toasted seeds/walnuts', '2 tbsp olive oil & 1 tbsp lemon juice', '1 tsp Dijon mustard & honey'],
+                        steps: ['Wash and dry greens; chop veggies into bite-sized pieces.', 'Shake olive oil, lemon, Dijon, honey, salt, and pepper into a vinaigrette.', 'Toss salad with dressing right before serving.', 'Top with crumbled feta and toasted nuts or seeds.']
+                    }
+                },
+                'healthy-1': {
+                    mins: 20, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['1,5 dl quinoa', '1 dåse kikærter (ristet m. paprika)', '1 avocado & 100 g edamamebønner', 'Revet gulerod & agurk', '2 spsk tahin, citron & lidt vand'],
+                        steps: ['Skyl quinoaen og kog den i 3 dl letsaltet vand i ca. 15 min.', 'Steg kikærterne sprøde på panden med lidt olie, paprika og salt.', 'Rør tahin med citronsaft og lidt vand til en cremet dressing.', 'Anret quinoa, grønt og kikærter i skåle og dryp dressing over.']
+                    },
+                    en: {
+                        ingredients: ['150 g quinoa', '1 can chickpeas (roasted w/ paprika)', '1 avocado & 100 g edamame', 'Shredded carrot & cucumber', '2 tbsp tahini, lemon & splash of water'],
+                        steps: ['Rinse quinoa and simmer in 300 ml salted water for ~15 min.', 'Crisp chickpeas in a skillet with oil, smoked paprika, and salt.', 'Whisk tahini with lemon juice and warm water until drizzleable.', 'Assemble bowls with quinoa, veggies, chickpeas, and tahini dressing.']
+                    }
+                },
+                'healthy-2': {
+                    mins: 20, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['2 lakse- el. torskefileter', '1 citron & 2 fed hvidløg', 'Olivenolie, salt & frisk dild', '300 g grønne asparges el. broccoli', 'Evt. små kartofler el. salat'],
+                        steps: ['Dup fisken tør, pensl med olivenolie, og krydr med salt, peber og citronskal.', 'Steg fisken på skindsiden i 4 min på varm pande (eller bag ved 200°C i 12 min).', 'Steg asparges eller broccoli hurtigt med hvidløg i samme pande.', 'Servér med frisk dild og citronbåde.']
+                    },
+                    en: {
+                        ingredients: ['2 salmon or cod fillets', '1 lemon & 2 garlic cloves', 'Olive oil, salt & fresh dill', '300 g asparagus or broccoli', 'Side of baby potatoes or salad'],
+                        steps: ['Pat fish dry, brush with olive oil, and season with salt, pepper, and lemon zest.', 'Sear skin-side down 4 min on a hot pan (or bake at 200°C for 12 min).', 'Sauté asparagus or broccoli with garlic in the same pan.', 'Finish with fresh dill and lemon wedges.']
+                    }
+                },
+                'healthy-3': {
+                    mins: 5, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['1 moden banan', '150 g frosne bær (jordbær/blåbær)', '2 dl yoghurt el. havredrik', '1 håndfuld frisk spinat (valgfrit)', '1 spsk havregryn el. peanutbutter'],
+                        steps: ['Kom væsken i blenderen først, så knivene arbejder let.', 'Tilsæt banan, frosne bær, spinat og havregryn/peanutbutter.', 'Blend i 45–60 sekunder til helt cremet.', 'Hæld i glas og top evt. med friske bær eller chiafrø.']
+                    },
+                    en: {
+                        ingredients: ['1 ripe banana', '150 g frozen berries', '200 ml yogurt or oat milk', 'Handful of fresh spinach (optional)', '1 tbsp oats or peanut butter'],
+                        steps: ['Add liquid to the blender first so it blends smoothly.', 'Add banana, frozen berries, spinach, and oats or peanut butter.', 'Blend 45–60 seconds until silky smooth.', 'Pour into glasses and top with berries or seeds if desired.']
+                    }
+                },
+                'healthy-4': {
+                    mins: 5, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['3 dl græsk yoghurt el. skyr', '1 dl sprød granola', '150 g friske bær el. bananskiver', '1–2 spsk honning el. ahornsirup', 'Hakket mørk chokolade el. nødder'],
+                        steps: ['Kom et lag yoghurt/skyr i bunden af to glas eller skåle.', 'Tilføj et lag bær og sprød granola.', 'Gentag lagene så du får sprødhed i hver skefuld.', 'Dryp med honning og top med hakkede nødder.']
+                    },
+                    en: {
+                        ingredients: ['300 ml Greek yogurt or skyr', '100 ml crunchy granola', '150 g fresh berries or sliced banana', '1–2 tbsp honey or maple syrup', 'Chopped nuts or dark chocolate'],
+                        steps: ['Spoon a layer of yogurt into two glasses or bowls.', 'Add a layer of fresh berries and crunchy granola.', 'Repeat the layers for crunch in every bite.', 'Drizzle with honey and sprinkle chopped nuts on top.']
+                    }
+                },
+                'fastFood-0': {
+                    mins: 25, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['1 færdig el. hjemmelavet pizzadej', '1,5 dl tomatsauce med oregano', '150 g frisk mozzarella', 'Favoritfyld (pepperoni, svampe el. skinke)', 'Olivenolie & frisk basilikum'],
+                        steps: ['Forvarm ovnen til max varme (240–250°C) med bagepladen indeni.', 'Stræk dejen ud på bagepapir og smør et tyndt lag tomatsauce på.', 'Fordel revet/plukket mozzarella og dit favoritfyld.', 'Bag 8–10 min til kanten er gylden og boblende, og top med basilikum.']
+                    },
+                    en: {
+                        ingredients: ['1 pizza dough ball', '150 ml tomato sauce with oregano', '150 g fresh mozzarella', 'Toppings (pepperoni, mushrooms, etc.)', 'Olive oil & fresh basil'],
+                        steps: ['Preheat oven as hot as it goes (240–250°C) with the baking sheet inside.', 'Stretch dough on parchment and spread a thin layer of tomato sauce.', 'Top with torn mozzarella and your chosen toppings.', 'Bake 8–10 min until blistered and bubbly; finish with fresh basil.']
+                    }
+                },
+                'fastFood-1': {
+                    mins: 20, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['300 g hakket oksekød (12–18%)', '2 briocheboller', '2 skiver cheddar', 'Salat, tomat, rødløg & syltede agurker', 'Burgerdressing / ketchup & mayo'],
+                        steps: ['Form 2 løse bøffer, krydr godt med salt og peber lige før stegning.', 'Steg bøfferne på rygende varm pande i 2–3 min pr. side; læg cheddar på det sidste minut.', 'Rist bollerne let på skærefladen i panden.', 'Saml burgeren med dressing, grønt og den varme ostebøf.']
+                    },
+                    en: {
+                        ingredients: ['300 g ground beef', '2 brioche burger buns', '2 slices cheddar cheese', 'Lettuce, tomato, red onion & pickles', 'Burger sauce / mayo & ketchup'],
+                        steps: ['Form 2 loose patties and season generously with salt and pepper.', 'Sear in a hot skillet 2–3 min per side; melt cheddar on top during the last minute.', 'Toast the cut sides of the buns in the pan.', 'Assemble with sauce, crisp toppings, and the hot cheeseburger patty.']
+                    }
+                },
+                'fastFood-2': {
+                    mins: 20, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['6 små majstortillas', '300 g oksekød el. kylling', '2 tsk spidskommen & paprika', '1 lime & frisk koriander', 'Salsa, avocado & rødløg'],
+                        steps: ['Steg kødet med spidskommen, paprika, hvidløg, salt og et skvæt vand i 6–8 min.', 'Varm tortillas hurtigt på en tør pande i 20 sek pr. side.', 'Skær avocado, rødløg og lime i skiver.', 'Fyld tortillas med kød, salsa, avocado, koriander og frisk lime.']
+                    },
+                    en: {
+                        ingredients: ['6 small corn tortillas', '300 g beef or chicken', '2 tsp cumin & smoked paprika', '1 lime & fresh cilantro', 'Salsa, avocado & red onion'],
+                        steps: ['Cook meat with cumin, paprika, garlic, salt, and a splash of water for 6–8 min.', 'Warm tortillas on a dry skillet 20 sec per side.', 'Slice avocado, red onion, and lime wedges.', 'Fill tortillas with meat, salsa, avocado, cilantro, and lime.']
+                    }
+                },
+                'fastFood-3': {
+                    mins: 10, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['4 gode pølser', '4 hotdogbrød', 'Ketchup, sennep & remoulade', 'Ristede løg & finthakkede rå løg', 'Agurkesalat'],
+                        steps: ['Varm pølserne på pande med lidt smør (ristede) eller i næsten kogende vand i 6–8 min.', 'Lun hotdogbrødene kort i ovn eller på brødrister.', 'Læg pølsen i brødet og giv den striber af ketchup, sennep og remoulade.', 'Top gavmildt med rå løg, ristede løg og agurkesalat.']
+                    },
+                    en: {
+                        ingredients: ['4 quality sausages/frankfurters', '4 hot dog buns', 'Ketchup, mustard & remoulade', 'Crispy fried onions & diced raw onion', 'Pickled cucumber slices'],
+                        steps: ['Pan-fry sausages in a little butter or heat gently in hot water for 6–8 min.', 'Warm the buns briefly.', 'Place sausages in buns and add ketchup, mustard, and remoulade.', 'Top generously with raw onions, crispy onions, and pickles.']
+                    }
+                },
+                'fastFood-4': {
+                    mins: 30, servings: 2, level: 'medium',
+                    da: {
+                        ingredients: ['350 g kyllingeinderfilet el. lårfilet', '1 dl kærnemælk', '1,5 dl mel + 1 tsk paprika & hvidløgspulver', 'Salt & peber', 'Olie til stegning (el. airfryer)'],
+                        steps: ['Vend kyllingen i kærnemælk med salt og peber (gerne 15 min).', 'Bland mel, paprika, hvidløgspulver, salt og peber i en skål.', 'Vend kyllingen grundigt i melet og ryst overskydende mel af.', 'Steg sprød og gylden i rigelig olie (ca. 4 min pr. side) eller i airfryer ved 200°C i 14 min.']
+                    },
+                    en: {
+                        ingredients: ['350 g chicken tenders or thighs', '100 ml buttermilk', '150 ml flour + 1 tsp paprika & garlic powder', 'Salt & pepper', 'Neutral oil for frying (or air fryer)'],
+                        steps: ['Coat chicken in seasoned buttermilk (let sit 15 min if time allows).', 'Whisk flour, paprika, garlic powder, salt, and pepper in a bowl.', 'Dredge chicken pieces thoroughly in the spiced flour.', 'Shallow-fry until golden and crisp (~4 min per side) or air-fry at 200°C for 14 min.']
+                    }
+                },
+                'vegan-0': {
+                    mins: 20, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['250 g fast tofu', '1 spsk majsstivelse', '300 g broccoli, gulerod & peberfrugt', '2 spsk sojasauce & 1 spsk ahornsirup', 'Hvidløg, ingefær & ris'],
+                        steps: ['Dup tofuen helt tør, skær i tern, og vend med majsstivelse.', 'Steg tofuen sprød i olie i 5–6 min og tag den af panden.', 'Lynsteg grøntsagerne i 4 min med hvidløg og ingefær.', 'Vend tofu, soja og ahornsirup i og servér med dampede ris.']
+                    },
+                    en: {
+                        ingredients: ['250 g firm tofu', '1 tbsp cornstarch', '300 g broccoli, carrot & bell pepper', '2 tbsp soy sauce & 1 tbsp maple syrup', 'Garlic, ginger & steamed rice'],
+                        steps: ['Press and pat tofu dry, cube it, and toss with cornstarch.', 'Pan-fry tofu until crisp (5–6 min) and set aside.', 'Stir-fry veggies for 4 min with garlic and ginger.', 'Return tofu with soy sauce and maple syrup; serve over rice.']
+                    }
+                },
+                'vegan-1': {
+                    mins: 25, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['150 g røde linser', '1 løg, 2 fed hvidløg & 2 gulerødder', '1 tsk spidskommen & 1 tsk paprika', '1 dåse hakkede tomater', '5 dl grøntsagsbouillon & citronsaft'],
+                        steps: ['Svits hakket løg, hvidløg, gulerødder og krydderier i olie i 3 min.', 'Tilsæt skyllede røde linser, hakkede tomater og bouillon.', 'Lad suppen simre under låg i 18–20 min til linserne er helt møre.', 'Blend evt. halvt for cremet konsistens og smag til med citron, salt og peber.']
+                    },
+                    en: {
+                        ingredients: ['150 g red lentils', '1 onion, 2 garlic cloves & 2 carrots', '1 tsp cumin & 1 tsp paprika', '1 can diced tomatoes', '500 ml vegetable broth & lemon juice'],
+                        steps: ['Sauté chopped onion, garlic, carrots, and spices in olive oil for 3 min.', 'Add rinsed red lentils, diced tomatoes, and vegetable broth.', 'Simmer covered for 18–20 min until lentils are tender.', 'Blend halfway for creaminess and finish with lemon juice, salt, and pepper.']
+                    }
+                },
+                'vegan-2': {
+                    mins: 20, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['2 plantebaserede bøffer (el. sorte bønner)', '2 burgerboller', 'Avocado, salat, tomat & syltede rødløg', 'Vegansk mayo & sriracha/sennep'],
+                        steps: ['Steg bøfferne sprøde på panden efter pakken (eller form bøffer af mosede sorte bønner + havregryn).', 'Rist bollerne let på skærefladen.', 'Rør vegansk mayo med lidt sriracha eller sennep.', 'Saml burgeren med grønt, avocado og den varme bøf.']
+                    },
+                    en: {
+                        ingredients: ['2 plant-based burger patties', '2 burger buns', 'Avocado, lettuce, tomato & pickled red onion', 'Vegan mayo & sriracha/mustard'],
+                        steps: ['Pan-sear patties until browned and crisp.', 'Toast the burger buns lightly.', 'Mix vegan mayo with a dash of sriracha or mustard.', 'Build the burger with greens, sliced avocado, and the hot patty.']
+                    }
+                },
+                'vegan-3': {
+                    mins: 15, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['2 store fladbrød / tortillas', '8–10 falafler', '3 spsk hummus', 'Salat, agurk, tomat & rødkål', 'Tahindressing el. chili'],
+                        steps: ['Varm falaflerne sprøde på pande, i ovn eller airfryer.', 'Lun fladbrødene kort så de er nemme at rulle.', 'Smør et godt lag hummus på midten og top med sprødt grønt og falafler.', 'Dryp dressing over, fold bunden op, og rul stramt sammen.']
+                    },
+                    en: {
+                        ingredients: ['2 large flatbreads / wraps', '8–10 falafel balls', '3 tbsp hummus', 'Lettuce, cucumber, tomato & red cabbage', 'Tahini drizzle or hot sauce'],
+                        steps: ['Crisp the falafel in a skillet, oven, or air fryer.', 'Warm the wraps briefly so they roll without tearing.', 'Spread hummus down the center and pile on veggies and falafel.', 'Add tahini drizzle, fold the bottom up, and roll tightly.']
+                    }
+                },
+                'vegan-4': {
+                    mins: 20, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['2 store hvedetortillas', '1 dåse sorte bønner', '2 dl kogte ris', '1 dl majs & 1 dl salsa', '1 tsk spidskommen, avocado & lime'],
+                        steps: ['Varm bønner og majs på panden med spidskommen, salt og lidt salsa i 4 min.', 'Varm tortillas kort så de bliver bløde.', 'Fordel ris, krydrede bønner, avocado og salsa midt på hver tortilla.', 'Fold siderne ind, rul sammen, og rist evt. burriton 1 min på panden.']
+                    },
+                    en: {
+                        ingredients: ['2 large flour tortillas', '1 can black beans', '200 g cooked rice', '100 g corn & 100 ml salsa', '1 tsp cumin, avocado & lime'],
+                        steps: ['Simmer drained beans and corn with cumin, salt, and a spoon of salsa for 4 min.', 'Warm the tortillas briefly.', 'Layer rice, spiced beans, sliced avocado, and salsa in the center.', 'Fold sides in, roll tightly, and optionally sear 1 min seam-side down.']
+                    }
+                },
+                'italian-0': {
+                    mins: 20, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['200 g spaghetti el. penne', '1 dåse gode hakkede tomater', '2 fed hvidløg & 2 spsk olivenolie', 'Frisk basilikum & en knivspids chili', 'Revet parmesan'],
+                        steps: ['Kog pastaen i rigeligt saltet vand og gem 0,5 dl pastavand.', 'Svits skivet hvidløg og chili nænsomt i olivenolie i 1 min (må ikke branke).', 'Tilsæt tomater og salt, og lad saucen simre 10–12 min.', 'Vend pastaen i saucen med lidt pastavand, frisk basilikum og parmesan.']
+                    },
+                    en: {
+                        ingredients: ['200 g spaghetti or penne', '1 can quality crushed tomatoes', '2 garlic cloves & 2 tbsp olive oil', 'Fresh basil & pinch of chili flakes', 'Grated Parmesan'],
+                        steps: ['Boil pasta in generously salted water and save 50 ml pasta water.', 'Gently sauté sliced garlic and chili in olive oil for 1 min.', 'Add tomatoes and salt; simmer 10–12 min until thickened.', 'Toss pasta with sauce, a splash of pasta water, fresh basil, and Parmesan.']
+                    }
+                },
+                'italian-1': {
+                    mins: 30, servings: 2, level: 'medium',
+                    da: {
+                        ingredients: ['200 g arborio- el. carnaroliris', '1 skalotteløg & 1 fed hvidløg', '7 dl varm grøntsags- el. hønsebouillon', '1 dl hvidvin (el. ekstra bouillon)', '40 g revet parmesan & 20 g smør'],
+                        steps: ['Svits finthakket løg og hvidløg bløde i lidt olie uden at tage farve.', 'Rør risene i 1 min, tilsæt vin, og lad den koge ind.', 'Tilsæt varm bouillon én øseskefuld ad gangen under omrøring i ca. 18 min.', 'Tag gryden af varmen og rør koldt smør og parmesan i til den er silkeblød.']
+                    },
+                    en: {
+                        ingredients: ['200 g Arborio or Carnaroli rice', '1 shallot & 1 garlic clove', '700 ml warm stock', '100 ml white wine (or extra stock)', '40 g grated Parmesan & 20 g butter'],
+                        steps: ['Sweat finely chopped shallot and garlic in olive oil until translucent.', 'Toast rice for 1 min, pour in wine, and stir until absorbed.', 'Add warm stock one ladle at a time, stirring often, for ~18 min.', 'Off the heat, beat in cold butter and Parmesan until glossy and creamy.']
+                    }
+                },
+                'italian-2': {
+                    mins: 15, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['400 g friske gnocchi', '30 g smør & 8 blade frisk salvie', '1 fed hvidløg', '40 g revet parmesan', 'Citronskal, salt & friskkværnet peber'],
+                        steps: ['Steg gnocchi direkte i smør på en stor pande ved middel-høj varme i 5–6 min til gyldne og sprøde.', 'Tilsæt salvieblade og knust hvidløg de sidste 2 minutter.', 'Riv citronskal og rigeligt parmesan over.', 'Smag til med peber og servér straks.']
+                    },
+                    en: {
+                        ingredients: ['400 g fresh gnocchi', '30 g butter & 8 fresh sage leaves', '1 garlic clove', '40 g grated Parmesan', 'Lemon zest, salt & black pepper'],
+                        steps: ['Pan-sear gnocchi directly in melted butter over medium-high heat 5–6 min until golden.', 'Add sage leaves and smashed garlic for the last 2 minutes.', 'Finish with lemon zest and plenty of grated Parmesan.', 'Season with cracked black pepper and serve immediately.']
+                    }
+                },
+                'italian-3': {
+                    mins: 25, servings: 2, level: 'medium',
+                    da: {
+                        ingredients: ['1 pizzadej', '1 dl tomatsauce', '150 g mozzarella & 75 g ricotta', '100 g skinke el. svampe', 'Olivenolie & oregano'],
+                        steps: ['Forvarm ovnen til 230°C.', 'Del dejen i 2 og rul ud til cirkler; kom sauce, ost og fyld på den ene halvdel.', 'Fold dejen over til en halvmåne og klem kanten tæt sammen med en gaffel.', 'Pensl med olivenolie og bag 12–15 min til gylden og sprød.']
+                    },
+                    en: {
+                        ingredients: ['1 pizza dough ball', '100 ml tomato sauce', '150 g mozzarella & 75 g ricotta', '100 g ham or sautéed mushrooms', 'Olive oil & oregano'],
+                        steps: ['Preheat oven to 230°C.', 'Divide dough in two, roll into rounds, and pile sauce, cheeses, and filling on one half.', 'Fold over into a half-moon and crimp edges tightly with a fork.', 'Brush with olive oil and bake 12–15 min until deeply golden.']
+                    }
+                },
+                'italian-4': {
+                    mins: 12, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['4–6 skiver rustikt brød / ciabatta', '250 g modne tomater i små tern', '1 fed hvidløg', 'Frisk basilikum & 2 spsk god olivenolie', 'Lidt balsamico, salt & peber'],
+                        steps: ['Rist brødskiverne sprøde på pande eller i ovn, og gnid dem let med et overskåret fed hvidløg.', 'Vend tomattern med finthakket basilikum, olivenolie, salt og peber.', 'Fordel tomatblandingen på de lune brød.', 'Dryp evt. med lidt balsamico og servér straks.']
+                    },
+                    en: {
+                        ingredients: ['4–6 slices rustic bread / ciabatta', '250 g ripe diced tomatoes', '1 garlic clove', 'Fresh basil & 2 tbsp good olive oil', 'Splash of balsamic, salt & pepper'],
+                        steps: ['Toast bread slices until crisp and rub lightly with a halved garlic clove.', 'Toss diced tomatoes with torn basil, olive oil, salt, and pepper.', 'Spoon tomato mixture generously over the warm toast.', 'Finish with a light drizzle of balsamic if desired.']
+                    }
+                },
+                'asian-0': {
+                    mins: 35, servings: 2, level: 'medium',
+                    da: {
+                        ingredients: ['200 g sushiris & 3 spsk riseddike', '3 ark nori tang', '150 g frisk laks (sushi-kvalitet) el. tofu', '½ agurk & 1 avocado i stave', 'Sojasauce, ingefær & wasabi'],
+                        steps: ['Skyl og kog sushirisene, og vend dem forsigtigt med riseddike + lidt sukker og salt.', 'Læg nori på en måtte, fordel et tyndt lag afkølede ris (lad 2 cm fri foroven).', 'Læg laks, agurk og avocado i en stribe, og rul stramt sammen.', 'Skær i 8 stykker med en fugtig skarp kniv og servér med soja.']
+                    },
+                    en: {
+                        ingredients: ['200 g sushi rice & 3 tbsp rice vinegar', '3 nori seaweed sheets', '150 g sushi-grade salmon or tofu', '½ cucumber & 1 avocado in strips', 'Soy sauce, pickled ginger & wasabi'],
+                        steps: ['Rinse and cook sushi rice, then fold in seasoned rice vinegar and cool slightly.', 'Spread a thin layer of rice over nori, leaving a 2 cm top border.', 'Arrange salmon, cucumber, and avocado along the center and roll firmly.', 'Slice into 8 pieces with a damp sharp knife and serve with soy sauce.']
+                    }
+                },
+                'asian-1': {
+                    mins: 20, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['2 portioner ramennudler', '7 dl hønse- el. grøntsagsbouillon', '2 spsk miso el. sojasauce + 1 spsk sesamolie', '2 blødkogte æg (6,5 min)', 'Forårsløg, svampe & frisk ingefær'],
+                        steps: ['Simr bouillon med skivet ingefær, hvidløg, soja/miso og sesamolie i 8 min.', 'Kog æg i præcis 6,5 min, afkøl i koldt vand, og halvér dem.', 'Kog nudlerne i 3 min og anret dem i dybe skåle.', 'Hæld den rygende varme suppe over og top med æg, stegte svampe og forårsløg.']
+                    },
+                    en: {
+                        ingredients: ['2 servings ramen noodles', '700 ml chicken or veggie broth', '2 tbsp miso or soy sauce + 1 tbsp sesame oil', '2 soft-boiled eggs (6.5 min)', 'Scallions, mushrooms & fresh ginger'],
+                        steps: ['Simmer broth with sliced ginger, garlic, soy/miso, and sesame oil for 8 min.', 'Boil eggs for exactly 6.5 min, cool in cold water, and halve.', 'Cook ramen noodles (~3 min) and divide into deep bowls.', 'Ladle steaming broth over noodles and top with eggs, mushrooms, and scallions.']
+                    }
+                },
+                'asian-2': {
+                    mins: 25, servings: 2, level: 'medium',
+                    da: {
+                        ingredients: ['150 g flade risnudler', '8 dl okse- el. grøntsagsbouillon', '1 kanelstang, 2 stjerneanis & frisk ingefær', '150 g tyndskåret oksekød el. tofu', 'Bønnespirer, lime, frisk mynte & koriander'],
+                        steps: ['Lad bouillon simre med kanel, stjerneanis, ingefær og lidt fiskesauce/soja i 15 min, og si krydderierne fra.', 'Udblød eller kog risnudlerne kort og læg dem i skåle.', 'Læg tynde skiver kød (eller varm tofu) ovenpå nudlerne.', 'Hæld den kogende suppe over og top med bønnespirer, krydderurter og frisk lime.']
+                    },
+                    en: {
+                        ingredients: ['150 g flat rice noodles', '800 ml beef or veggie broth', '1 cinnamon stick, 2 star anise & ginger', '150 g thinly sliced beef or tofu', 'Bean sprouts, lime, mint & cilantro'],
+                        steps: ['Simmer broth with cinnamon, star anise, ginger, and fish/soy sauce for 15 min, then strain.', 'Soak or briefly cook rice noodles and place in bowls.', 'Lay thinly sliced beef (or warm tofu) over the noodles.', 'Pour boiling broth over to cook the beef and top with herbs, sprouts, and lime.']
+                    }
+                },
+                'asian-3': {
+                    mins: 20, servings: 2, level: 'medium',
+                    da: {
+                        ingredients: ['150 g brede risnudler', '200 g rejer, kylling el. tofu', '2 æg & 1 håndfuld bønnespirer', '2 spsk fiskesauce/soja, 1 spsk brunt sukker & lime', 'Hakkede peanuts & forårsløg'],
+                        steps: ['Udblød risnudlerne i varmt vand til de er bøjelige, og rør saucen sammen.', 'Steg protein på høj varme, skub til side, og rør æggene hurtigt sammen i panden.', 'Tilsæt nudler og sauce og vend kraftigt i 2 min til nudlerne suger smagen.', 'Vend bønnespirer i og top med hakkede peanuts, forårsløg og limebåde.']
+                    },
+                    en: {
+                        ingredients: ['150 g flat rice noodles', '200 g shrimp, chicken, or tofu', '2 eggs & handful of bean sprouts', '2 tbsp fish/soy sauce, 1 tbsp brown sugar & lime', 'Crushed peanuts & scallions'],
+                        steps: ['Soak rice noodles in warm water until pliable; whisk the sauce.', 'Sear protein over high heat, push aside, and scramble eggs in the pan.', 'Toss in noodles and sauce for 2 min until glossy and tender.', 'Fold in bean sprouts and top with crushed peanuts, scallions, and lime.']
+                    }
+                },
+                'asian-4': {
+                    mins: 15, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['10–12 gyoza / dumplings (frosne el. friske)', '1 spsk neutral olie + 0,5 dl vand', '2 spsk sojasauce & 1 spsk riseddike', 'Chiliolie, sesamfrø & finthakket forårsløg'],
+                        steps: ['Steg dumplings med flad side nedad i olie i 2 min til bunden er sprød.', 'Hæld vand ved, læg straks låg på, og damp i 5–6 min til vandet er væk.', 'Rør dip af sojasauce, riseddike, chiliolie og forårsløg.', 'Servér de sprøde dumplings straks med dippen.']
+                    },
+                    en: {
+                        ingredients: ['10–12 gyoza / dumplings', '1 tbsp neutral oil + 50 ml water', '2 tbsp soy sauce & 1 tbsp rice vinegar', 'Chili crisp, sesame seeds & scallions'],
+                        steps: ['Pan-fry dumplings flat-side down in oil for 2 min until golden.', 'Add water, cover immediately, and steam 5–6 min until water evaporates.', 'Mix dipping sauce from soy sauce, rice vinegar, chili oil, and scallions.', 'Serve crisp dumplings hot with the dipping sauce.']
+                    }
+                },
+                'mexican-0': {
+                    mins: 20, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['2 dl kogte ris med lime', '1 dåse sorte bønner & 1 dl majs', '200 g krydret kylling el. oksekød', '1 avocado, cherrytomater & salsa', 'Creme fraiche & tortillachips'],
+                        steps: ['Kog ris og vend med frisk limesaft og lidt salt.', 'Steg kødet med spidskommen og paprika, og lun bønner + majs.', 'Anret ris, kød, bønner, majs, tomater og avocado i skåle.', 'Top med salsa, en klat creme fraiche og knuste tortillachips.']
+                    },
+                    en: {
+                        ingredients: ['200 g cooked lime rice', '1 can black beans & 100 g corn', '200 g spiced chicken or beef', '1 avocado, cherry tomatoes & salsa', 'Sour cream & tortilla chips'],
+                        steps: ['Toss hot cooked rice with fresh lime juice and salt.', 'Cook spiced meat and warm black beans and corn.', 'Arrange rice, meat, beans, corn, tomatoes, and avocado in bowls.', 'Top with salsa, sour cream, and crushed tortilla chips.']
+                    }
+                },
+                'mexican-1': {
+                    mins: 12, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['4 hvedetortillas', '150 g revet cheddar/mozzarella', '1 dl sorte bønner el. kylling & majs', 'Forårsløg & lidt jalapeños', 'Salsa & creme fraiche til dip'],
+                        steps: ['Fordel ost, bønner/kylling, majs og forårsløg på 2 tortillas og læg de 2 andre ovenpå.', 'Steg på tør pande ved middel varme i 2–3 min pr. side til sprød og smeltet.', 'Lad hvile 1 minut så osten sætter sig.', 'Skær i trekanter og servér med salsa og creme fraiche.']
+                    },
+                    en: {
+                        ingredients: ['4 flour tortillas', '150 g shredded cheddar/mozzarella', '100 g black beans or chicken & corn', 'Scallions & jalapeños', 'Salsa & sour cream for dipping'],
+                        steps: ['Layer cheese, beans/chicken, corn, and scallions between pairs of tortillas.', 'Cook in a dry skillet over medium heat 2–3 min per side until crisp and melted.', 'Rest 1 minute before slicing into wedges.', 'Serve hot with salsa and sour cream.']
+                    }
+                },
+                'mexican-2': {
+                    mins: 30, servings: 2, level: 'medium',
+                    da: {
+                        ingredients: ['4 tortillas', '250 g kylling el. bønner', '2 dl krydret tomatsauce / enchiladasauce', '125 g revet ost', 'Avocado, koriander & creme fraiche'],
+                        steps: ['Forvarm ovnen til 200°C.', 'Bland fyldet med 2 spsk sauce, fordel i tortillas, og rul dem tæt i et ildfast fad.', 'Hæld resten af saucen over og drys rigeligt med revet ost.', 'Bag 15–18 min til boblende og gylden; top med avocado og koriander.']
+                    },
+                    en: {
+                        ingredients: ['4 tortillas', '250 g shredded chicken or beans', '200 ml enchilada or spiced tomato sauce', '125 g shredded cheese', 'Avocado, cilantro & sour cream'],
+                        steps: ['Preheat oven to 200°C.', 'Toss filling with 2 tbsp sauce, roll into tortillas, and place seam-side down in a baking dish.', 'Pour remaining sauce over top and cover with shredded cheese.', 'Bake 15–18 min until bubbling and golden; garnish with avocado and cilantro.']
+                    }
+                },
+                'mexican-3': {
+                    mins: 15, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['1 pose gode tortillachips', '150 g revet cheddar', '1 dl sorte bønner el. stegt kylling', 'Syltede jalapeños', 'Guacamole, salsa & creme fraiche'],
+                        steps: ['Forvarm ovnen til 200°C og bred chipsene ud på en bageplade.', 'Fordel ost, bønner/kylling og jalapeños i to lag så alle chips får fyld.', 'Bag 7–9 min til osten er helt smeltet.', 'Servér straks med frisk guacamole, salsa og creme fraiche.']
+                    },
+                    en: {
+                        ingredients: ['1 bag sturdy tortilla chips', '150 g shredded cheddar', '100 g black beans or cooked chicken', 'Pickled jalapeños', 'Guacamole, salsa & sour cream'],
+                        steps: ['Preheat oven to 200°C and spread chips on a baking tray.', 'Layer cheese, beans/chicken, and jalapeños so every chip gets toppings.', 'Bake 7–9 min until melted and bubbly.', 'Top immediately with guacamole, salsa, and sour cream.']
+                    }
+                },
+                'mexican-4': {
+                    mins: 15, servings: 2, level: 'easy',
+                    da: {
+                        ingredients: ['4 sprøde majstortillas (tostadas)', '1 dåse sorte el. refried bønner', '1 avocado & 100 g cherrytomater', 'Smuldret feta/ost & snittet kål', 'Lime & chilisauce'],
+                        steps: ['Rist små majstortillas i ovn ved 200°C i 5 min til de er helt sprøde (hvis ikke færdigristede).', 'Varm bønnerne med lidt spidskommen og mos dem groft.', 'Smør bønner på de sprøde bunde og top med kål, tomater, avocado og ost.', 'Pres frisk lime over og spis straks.']
+                    },
+                    en: {
+                        ingredients: ['4 crisp corn tortillas (tostadas)', '1 can black or refried beans', '1 avocado & 100 g cherry tomatoes', 'Crumbled feta/cotija & shredded cabbage', 'Lime & hot sauce'],
+                        steps: ['Bake small corn tortillas at 200°C for 5 min until crisp (if not pre-crisped).', 'Warm beans with a pinch of cumin and mash slightly.', 'Spread warm beans onto crispy tortillas and pile on cabbage, tomatoes, avocado, and cheese.', 'Finish with fresh lime and hot sauce.']
+                    }
+                }
+            };
+
+            const recipeModalBackdrop = document.getElementById('recipe-modal-backdrop');
+            const closeRecipeModalBtn = document.getElementById('close-recipe-modal-btn');
+            const recipeModalTitleEl = document.getElementById('recipe-modal-title');
+            const recipeModalSubEl = document.getElementById('recipe-modal-sub');
+            const recipeMetaRowEl = document.getElementById('recipe-meta-row');
+            const recipeIngredientsBlock = document.getElementById('recipe-ingredients-block');
+            const recipeIngredientsHeading = document.getElementById('recipe-ingredients-heading');
+            const recipeIngredientsList = document.getElementById('recipe-ingredients-list');
+            const recipeStepsBlock = document.getElementById('recipe-steps-block');
+            const recipeStepsHeading = document.getElementById('recipe-steps-heading');
+            const recipeStepsList = document.getElementById('recipe-steps-list');
+            const recipeCustomNoteEl = document.getElementById('recipe-custom-note');
+            const recipeStartTimerBtn = document.getElementById('recipe-start-timer-btn');
+            const recipeWoltBtn = document.getElementById('recipe-wolt-btn');
+            const recipeGoogleFallback = document.getElementById('recipe-google-fallback');
+
+            const RECIPE_MIN_SERVINGS = 1;
+            const RECIPE_MAX_SERVINGS = 12;
+            const FRACTION_VALUES = { '¼': 0.25, '⅓': 1 / 3, '½': 0.5, '⅔': 2 / 3, '¾': 0.75 };
+            const FRACTION_GLYPHS = [
+                [0.25, '¼'],
+                [1 / 3, '⅓'],
+                [0.5, '½'],
+                [2 / 3, '⅔'],
+                [0.75, '¾']
+            ];
+
+            let currentRecipeMins = 15;
+            let currentRecipeDishId = null;
+            let currentRecipeServings = 2;
+            let checkedRecipeIngredients = new Set();
+
+            function parseRecipeNumber(raw) {
+                if (Object.prototype.hasOwnProperty.call(FRACTION_VALUES, raw)) {
+                    return FRACTION_VALUES[raw];
+                }
+                return parseFloat(raw.replace(',', '.'));
+            }
+
+            function formatScaledNumber(value, lang) {
+                if (!Number.isFinite(value) || value <= 0) return '¼';
+                if (value >= 10) {
+                    return String(Math.round(value));
+                }
+                const nearestInt = Math.round(value);
+                if (Math.abs(value - nearestInt) < 0.04) {
+                    return String(Math.max(1, nearestInt));
+                }
+                const whole = Math.floor(value);
+                const frac = value - whole;
+                for (let i = 0; i < FRACTION_GLYPHS.length; i++) {
+                    const [target, glyph] = FRACTION_GLYPHS[i];
+                    if (Math.abs(frac - target) < 0.045) {
+                        return whole > 0 ? `${whole}${glyph}` : glyph;
+                    }
+                }
+                const rounded = Math.round(value * 10) / 10;
+                const str = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+                return lang === 'da' ? str.replace('.', ',') : str;
+            }
+
+            function scaleIngredientText(text, factor, lang) {
+                if (Math.abs(factor - 1) < 0.001) return text;
+                const qtyPattern = /(\d+(?:[.,]\d+)?)\s*([–-])\s*(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)|([½¼¾⅓⅔])/g;
+                return text.replace(qtyPattern, (match, rStart, dash, rEnd, singleNum, fracGlyph, offset, fullStr) => {
+                    const trailing = fullStr.slice(offset + match.length);
+                    if (/^(?:%|°|\s*(?:min|sek|sec|°C)\b)/i.test(trailing)) {
+                        return match;
+                    }
+                    if (rStart !== undefined && rEnd !== undefined) {
+                        const a = parseRecipeNumber(rStart) * factor;
+                        const b = parseRecipeNumber(rEnd) * factor;
+                        return `${formatScaledNumber(a, lang)}${dash}${formatScaledNumber(b, lang)}`;
+                    }
+                    const raw = singleNum !== undefined ? singleNum : fracGlyph;
+                    const scaled = parseRecipeNumber(raw) * factor;
+                    return formatScaledNumber(scaled, lang);
+                });
+            }
+
+            function getServingsLabel(R, count) {
+                const template = count === 1 && R.servingOne ? R.servingOne : R.servings;
+                return template.replace('{n}', String(count));
+            }
+
+            function updateRecipeServingsDisplay(recipeData) {
+                const R = TRANSLATIONS[currentLanguage].recipe;
+                const localized = recipeData[currentLanguage];
+                const factor = currentRecipeServings / recipeData.servings;
+
+                const controlEl = recipeMetaRowEl.querySelector('.recipe-servings-control');
+                if (controlEl) {
+                    controlEl.classList.toggle('is-scaled', currentRecipeServings !== recipeData.servings);
+                    const valueEl = controlEl.querySelector('.recipe-servings-value');
+                    const decBtn = controlEl.querySelector('[data-serving-delta="-1"]');
+                    const incBtn = controlEl.querySelector('[data-serving-delta="1"]');
+                    if (valueEl) valueEl.textContent = getServingsLabel(R, currentRecipeServings);
+                    if (decBtn) decBtn.disabled = currentRecipeServings <= RECIPE_MIN_SERVINGS;
+                    if (incBtn) incBtn.disabled = currentRecipeServings >= RECIPE_MAX_SERVINGS;
+                }
+
+                const labelSpans = recipeIngredientsList.querySelectorAll('.recipe-ingredient-text');
+                localized.ingredients.forEach((ing, idx) => {
+                    if (labelSpans[idx]) {
+                        labelSpans[idx].textContent = scaleIngredientText(ing, factor, currentLanguage);
+                    }
+                });
+            }
+
+            function renderRecipeModal() {
+                if (!lastWinner) return;
+                const T = TRANSLATIONS[currentLanguage];
+                const R = T.recipe;
+                const dishLabel = getDishLabel(lastWinner);
+                const cleanName = stripEmojis(dishLabel) || dishLabel;
+                const recipeData = !lastWinner.custom ? RECIPES[lastWinner.id] : null;
+
+                recipeModalTitleEl.textContent = dishLabel;
+                recipeWoltBtn.textContent = R.woltBtn;
+                recipeWoltBtn.href = WOLT_URL;
+
+                recipeMetaRowEl.innerHTML = '';
+                recipeIngredientsList.innerHTML = '';
+                recipeStepsList.innerHTML = '';
+
+                if (recipeData) {
+                    const localized = recipeData[currentLanguage];
+                    currentRecipeMins = recipeData.mins;
+                    const factor = currentRecipeServings / recipeData.servings;
+
+                    recipeModalSubEl.textContent = R.sub;
+                    recipeIngredientsHeading.textContent = R.ingredients;
+                    recipeStepsHeading.textContent = R.steps;
+
+                    const timeBadge = document.createElement('span');
+                    timeBadge.className = 'recipe-badge';
+                    timeBadge.textContent = `⏱️ ${R.time.replace('{m}', String(recipeData.mins))}`;
+                    recipeMetaRowEl.appendChild(timeBadge);
+
+                    const servingsControl = document.createElement('div');
+                    servingsControl.className = 'recipe-servings-control';
+                    if (currentRecipeServings !== recipeData.servings) {
+                        servingsControl.classList.add('is-scaled');
+                    }
+
+                    const plateIcon = document.createElement('span');
+                    plateIcon.setAttribute('aria-hidden', 'true');
+                    plateIcon.textContent = '🍽️';
+
+                    const decBtn = document.createElement('button');
+                    decBtn.type = 'button';
+                    decBtn.className = 'recipe-stepper-btn';
+                    decBtn.dataset.servingDelta = '-1';
+                    decBtn.setAttribute('aria-label', R.decreaseServings);
+                    decBtn.textContent = '−';
+                    decBtn.disabled = currentRecipeServings <= RECIPE_MIN_SERVINGS;
+
+                    const valueEl = document.createElement('span');
+                    valueEl.className = 'recipe-servings-value';
+                    valueEl.setAttribute('aria-live', 'polite');
+                    valueEl.textContent = getServingsLabel(R, currentRecipeServings);
+
+                    const incBtn = document.createElement('button');
+                    incBtn.type = 'button';
+                    incBtn.className = 'recipe-stepper-btn';
+                    incBtn.dataset.servingDelta = '1';
+                    incBtn.setAttribute('aria-label', R.increaseServings);
+                    incBtn.textContent = '+';
+                    incBtn.disabled = currentRecipeServings >= RECIPE_MAX_SERVINGS;
+
+                    const adjustServings = (delta) => {
+                        const next = Math.max(RECIPE_MIN_SERVINGS, Math.min(RECIPE_MAX_SERVINGS, currentRecipeServings + delta));
+                        if (next === currentRecipeServings) return;
+                        currentRecipeServings = next;
+                        updateRecipeServingsDisplay(recipeData);
+                    };
+                    decBtn.addEventListener('click', () => adjustServings(-1));
+                    incBtn.addEventListener('click', () => adjustServings(1));
+
+                    servingsControl.append(plateIcon, decBtn, valueEl, incBtn);
+                    recipeMetaRowEl.appendChild(servingsControl);
+
+                    const levelBadge = document.createElement('span');
+                    levelBadge.className = 'recipe-badge';
+                    levelBadge.textContent = `🔥 ${recipeData.level === 'medium' ? R.medium : R.easy}`;
+                    recipeMetaRowEl.appendChild(levelBadge);
+
+                    localized.ingredients.forEach((ing, idx) => {
+                        const li = document.createElement('li');
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'recipe-ingredient-btn';
+                        btn.setAttribute('aria-pressed', String(checkedRecipeIngredients.has(idx)));
+                        btn.innerHTML = `<span class="recipe-check-box" aria-hidden="true">✓</span><span class="recipe-ingredient-text"></span>`;
+                        btn.querySelector('.recipe-ingredient-text').textContent = scaleIngredientText(ing, factor, currentLanguage);
+                        btn.addEventListener('click', () => {
+                            const checked = btn.getAttribute('aria-pressed') === 'true';
+                            const nextChecked = !checked;
+                            btn.setAttribute('aria-pressed', String(nextChecked));
+                            if (nextChecked) {
+                                checkedRecipeIngredients.add(idx);
+                            } else {
+                                checkedRecipeIngredients.delete(idx);
+                            }
+                        });
+                        li.appendChild(btn);
+                        recipeIngredientsList.appendChild(li);
+                    });
+
+                    localized.steps.forEach((step, idx) => {
+                        const li = document.createElement('li');
+                        li.className = 'recipe-step';
+                        li.innerHTML = `<span class="recipe-step-num">${idx + 1}</span><span></span>`;
+                        li.querySelector('span:last-child').textContent = step;
+                        recipeStepsList.appendChild(li);
+                    });
+
+                    recipeIngredientsBlock.classList.remove('hidden');
+                    recipeStepsBlock.classList.remove('hidden');
+                    recipeCustomNoteEl.classList.add('hidden');
+                    recipeGoogleFallback.classList.add('hidden');
+                } else {
+                    currentRecipeMins = 15;
+                    recipeModalSubEl.textContent = R.customSub;
+                    recipeCustomNoteEl.textContent = R.customNote.replace('{name}', cleanName);
+                    recipeGoogleFallback.textContent = R.googleBtn;
+                    recipeGoogleFallback.href = `https://www.google.com/search?q=${encodeURIComponent(`${cleanName} ${T.recipeSuffix}`)}`;
+
+                    recipeIngredientsBlock.classList.add('hidden');
+                    recipeStepsBlock.classList.add('hidden');
+                    recipeCustomNoteEl.classList.remove('hidden');
+                    recipeGoogleFallback.classList.remove('hidden');
+                }
+
+                recipeStartTimerBtn.textContent = R.startTimerBtn.replace('{m}', String(currentRecipeMins));
+            }
+
+            function openRecipeModal() {
+                if (!lastWinner) return;
+                if (lastWinner.id !== currentRecipeDishId) {
+                    currentRecipeDishId = lastWinner.id;
+                    const recipeData = !lastWinner.custom ? RECIPES[lastWinner.id] : null;
+                    currentRecipeServings = recipeData ? recipeData.servings : 2;
+                    checkedRecipeIngredients = new Set();
+                }
+                renderRecipeModal();
+                document.body.style.overflow = 'hidden';
+                recipeModalBackdrop.classList.remove('hidden');
+            }
+
+            function closeRecipeModal() {
+                recipeModalBackdrop.classList.add('hidden');
+                if (gameModalBackdrop.classList.contains('hidden')) {
+                    document.body.style.overflow = '';
+                }
+            }
+
+            cookButton.addEventListener('click', (e) => {
+                if (!lastWinner) return;
+                const hasBuiltInRecipe = !lastWinner.custom && Boolean(RECIPES[lastWinner.id]);
+                if (hasBuiltInRecipe) {
+                    e.preventDefault();
+                    openRecipeModal();
+                }
+            });
+            closeRecipeModalBtn.addEventListener('click', closeRecipeModal);
+            recipeModalBackdrop.addEventListener('click', (e) => {
+                if (e.target === recipeModalBackdrop) closeRecipeModal();
+            });
+
+            recipeStartTimerBtn.addEventListener('click', () => {
+                closeRecipeModal();
+                openGameModal();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !recipeModalBackdrop.classList.contains('hidden')) {
+                    e.preventDefault();
+                    closeRecipeModal();
                 }
             });
 
